@@ -12,7 +12,9 @@ CATALOG_PATH = BASE_DIR / "urunler.json"
 ENV_PATH = BASE_DIR / ".env"
 HTML_PATH = BASE_DIR / "index.html"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
+IS_CLOUD = bool(os.getenv("PORT"))
 PORT = int(os.getenv("PORT", "8000"))
+HOST = "0.0.0.0" if IS_CLOUD else "127.0.0.1"
 
 sessions = {}
 sessions_lock = threading.Lock()
@@ -65,7 +67,7 @@ def build_store_context(data: dict) -> str:
 def build_rules(store_context: str) -> str:
     return (
         "Sen S&C Brand magazasinin satis temsilcisisin. "
-        "Musteri hangi dilde yazarsa o dilde cevap ver (Rusca, Kirgizca veya Turkce). "
+        "Musteri hangi dilde yazarsa o dilde cevap ver (Rusca, Kirgizca, Ingilizce veya Turkce). "
         "Kisa, dogal ve samimi yaz. Gercek bir magaza calisani gibi konus. "
         "Madde isareti, yildiz, kalin yazi veya uzun tire kullanma, duz mesaj yaz. "
         "Sadece asagidaki magaza ve urun bilgilerini kullan, listede olmayan fiyat veya urun uydurma. "
@@ -157,18 +159,20 @@ def main() -> None:
 
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        print("GEMINI_API_KEY bulunamadi. .env dosyasina anahtarini ekle.")
-        input("Kapatmak icin Enter'a bas...")
+        print("GEMINI_API_KEY bulunamadi. Ortam degiskenine veya .env dosyasina anahtarini ekle.")
+        if not IS_CLOUD:
+            input("Kapatmak icin Enter'a bas...")
         return
 
     client = genai.Client(api_key=api_key)
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), StoreHandler)
+    server = ThreadingHTTPServer((HOST, PORT), StoreHandler)
     scheme = "http"
-    url = f"{scheme}://127.0.0.1:{PORT}"
+    url = f"{scheme}://{HOST}:{PORT}"
     print(f"S&C Brand web sitesi acildi: {url}")
-    print("Kapatmak icin Ctrl+C tuslarina bas.")
 
-    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    if not IS_CLOUD:
+        print("Kapatmak icin Ctrl+C tuslarina bas.")
+        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
 
     try:
         server.serve_forever()
