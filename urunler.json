@@ -1,48 +1,48 @@
 {
   "magaza": {
     "ad": "S&C Brand",
-    "sehir": "Biskek",
-    "calisma_saatleri": "Her gun 10:00 - 21:00",
-    "adres": "Biskek merkez (siparis onayi sonrasi konum paylasilir)",
-    "teslimat": "Biskek ici ayni gun kurye (200 Som), 5000 Som uzeri ucretsiz. Bolgelere kargo mevcut.",
-    "odeme": "MBank, DemirBank, O!Dengi veya kapida nakit"
+    "sehir": "Бишкек",
+    "calisma_saatleri": "Ежедневно 10:00 - 21:00",
+    "adres": "Центр Бишкека (точная локация отправляется после подтверждения заказа)",
+    "teslimat": "Курьер по Бишкеку в день заказа (200 сом), от 5 000 сом бесплатно. Доставка по регионам.",
+    "odeme": "MBank, DemirBank, O!Деньги или наличными при получении"
   },
   "urunler": [
     {
       "kod": "SC-01",
-      "ad": "Oversize Pamuklu Tisort",
-      "renkler": ["Siyah", "Beyaz", "Bej"],
+      "ad": "Футболка оверсайз из хлопка",
+      "renkler": ["Черный", "Белый", "Бежевый"],
       "bedenler": ["S", "M", "L", "XL"],
       "fiyat_som": 1450,
       "stokta": true,
-      "not": "Yuzde 100 pamuk, gunluk rahat kalip"
+      "not": "100% плотный хлопок, свободный повседневный крой."
     },
     {
       "kod": "SC-02",
-      "ad": "Keten Gomlek",
-      "renkler": ["Beyaz", "Acik Mavi", "Haki"],
+      "ad": "Льняная рубашка",
+      "renkler": ["Белый", "Голубой", "Хаки"],
       "bedenler": ["S", "M", "L"],
       "fiyat_som": 2600,
       "stokta": true,
-      "not": "Yazlik hafif kumas"
+      "not": "Легкий натуральный лен для теплой погоды."
     },
     {
       "kod": "SC-03",
-      "ad": "Basic Hoodie",
-      "renkler": ["Gri", "Siyah", "Lacivert"],
+      "ad": "Базовое худи",
+      "renkler": ["Серый", "Черный", "Темно-синий"],
       "bedenler": ["M", "L", "XL"],
       "fiyat_som": 3200,
       "stokta": true,
-      "not": "Uc iplik kalin kumas"
+      "not": "Плотный трехниточный футер, чистый минималистичный силуэт."
     },
     {
       "kod": "SC-04",
-      "ad": "Deri Omuz Cantasi",
-      "renkler": ["Siyah", "Kahverengi"],
-      "bedenler": ["Tek Beden"],
+      "ad": "Кожаная сумка на плечо",
+      "renkler": ["Черный", "Коричневый"],
+      "bedenler": ["One Size"],
       "fiyat_som": 4100,
       "stokta": false,
-      "not": "Hafta sonu yeniden stokta olacak"
+      "not": "Новое поступление в эти выходные."
     }
   ]
 }
