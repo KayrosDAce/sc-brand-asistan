@@ -7,6 +7,7 @@ from google.genai import types
 BASE_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = BASE_DIR / "urunler.json"
 ENV_PATH = BASE_DIR / ".env"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def load_env(path: Path) -> None:
@@ -70,14 +71,16 @@ def main() -> None:
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         print("GEMINI_API_KEY bulunamadi. .env dosyasina anahtarini ekle.")
+        input("Kapatmak icin Enter'a bas...")
         return
 
+    model_name = os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
     catalog = load_catalog(CATALOG_PATH)
     rules = build_rules(build_store_context(catalog))
 
     client = genai.Client(api_key=api_key)
     chat = client.chats.create(
-        model="gemini-2.5-flash",
+        model=model_name,
         config=types.GenerateContentConfig(
             system_instruction=rules,
             temperature=0.4,
@@ -99,8 +102,11 @@ def main() -> None:
             print("Gorusmek uzere.")
             break
 
-        response = chat.send_message(user_input)
-        print(f"Asistan: {response.text}")
+        try:
+            response = chat.send_message(user_input)
+            print(f"Asistan: {response.text}")
+        except Exception as e:
+            print(f"Hata olustu: {e}")
 
 
 if __name__ == "__main__":
