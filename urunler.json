@@ -1,0 +1,48 @@
+{
+  "magaza": {
+    "ad": "S&C Brand",
+    "sehir": "Biskek",
+    "calisma_saatleri": "Her gun 10:00 - 21:00",
+    "adres": "Biskek merkez (siparis onayi sonrasi konum paylasilir)",
+    "teslimat": "Biskek ici ayni gun kurye (200 Som), 5000 Som uzeri ucretsiz. Bolgelere kargo mevcut.",
+    "odeme": "MBank, DemirBank, O!Dengi veya kapida nakit"
+  },
+  "urunler": [
+    {
+      "kod": "SC-01",
+      "ad": "Oversize Pamuklu Tisort",
+      "renkler": ["Siyah", "Beyaz", "Bej"],
+      "bedenler": ["S", "M", "L", "XL"],
+      "fiyat_som": 1450,
+      "stokta": true,
+      "not": "Yuzde 100 pamuk, gunluk rahat kalip"
+    },
+    {
+      "kod": "SC-02",
+      "ad": "Keten Gomlek",
+      "renkler": ["Beyaz", "Acik Mavi", "Haki"],
+      "bedenler": ["S", "M", "L"],
+      "fiyat_som": 2600,
+      "stokta": true,
+      "not": "Yazlik hafif kumas"
+    },
+    {
+      "kod": "SC-03",
+      "ad": "Basic Hoodie",
+      "renkler": ["Gri", "Siyah", "Lacivert"],
+      "bedenler": ["M", "L", "XL"],
+      "fiyat_som": 3200,
+      "stokta": true,
+      "not": "Uc iplik kalin kumas"
+    },
+    {
+      "kod": "SC-04",
+      "ad": "Deri Omuz Cantasi",
+      "renkler": ["Siyah", "Kahverengi"],
+      "bedenler": ["Tek Beden"],
+      "fiyat_som": 4100,
+      "stokta": false,
+      "not": "Hafta sonu yeniden stokta olacak"
+    }
+  ]
+}
